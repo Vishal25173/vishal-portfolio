@@ -114,11 +114,9 @@ function ProjectCard({ project }) {
 
   return (
     <article className="work-card">
-      {/* HOMEPAGE PREVIEW */}
-
       <div className="work-preview">
         <img
-          src={`/projects/${project.image}`}
+          src={`${import.meta.env.BASE_URL}projects/${project.image}`}
           alt={`${project.title} homepage`}
           className="work-preview-image"
           loading="lazy"
@@ -127,8 +125,6 @@ function ProjectCard({ project }) {
 
         <div className="work-preview-shade" />
 
-        {/* WEBSITE BRAND */}
-
         <div className="work-brand">
           <div className="work-brand-logo">
             {favicon && (
@@ -136,6 +132,7 @@ function ProjectCard({ project }) {
                 src={favicon}
                 alt=""
                 loading="lazy"
+                decoding="async"
               />
             )}
           </div>
@@ -158,8 +155,6 @@ function ProjectCard({ project }) {
           </a>
         </div>
       </div>
-
-      {/* PROJECT INFO */}
 
       <div className="work-card-info">
         <div className="work-card-meta">
@@ -204,10 +199,6 @@ export default function Work() {
     offset: ["start start", "end end"],
   });
 
-  /* =========================================
-     HEADING
-  ========================================= */
-
   const headingY = useTransform(
     scrollYProgress,
     [0, 0.2, 0.8, 1],
@@ -220,10 +211,6 @@ export default function Work() {
     [1, 1, 0.9, 0.45]
   );
 
-  /* =========================================
-     HORIZONTAL PROJECT MOVEMENT
-  ========================================= */
-
   const trackX = useTransform(
     scrollYProgress,
     [0, 0.2, 0.35, 1],
@@ -234,10 +221,6 @@ export default function Work() {
       "-78%",
     ]
   );
-
-  /* =========================================
-     PROGRESS BAR
-  ========================================= */
 
   const progressScale = useTransform(
     scrollYProgress,
@@ -252,10 +235,6 @@ export default function Work() {
       className="work-section"
     >
       <div className="work-sticky">
-
-        {/* ================================
-            SECTION TITLE
-        ================================= */}
 
         <motion.div
           className="work-heading"
@@ -275,10 +254,6 @@ export default function Work() {
           </h2>
         </motion.div>
 
-        {/* ================================
-            PROJECT TRACK
-        ================================= */}
-
         <div className="work-track-window">
           <motion.div
             className="work-track"
@@ -294,10 +269,6 @@ export default function Work() {
             ))}
           </motion.div>
         </div>
-
-        {/* ================================
-            BOTTOM UI
-        ================================= */}
 
         <div className="work-bottom-ui">
           <div className="work-progress">
